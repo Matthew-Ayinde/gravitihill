@@ -1,10 +1,12 @@
-import { Section, SectionLabel, SectionLabelInline } from "@/components/ui/Section";
+import Link from "next/link";
+import { Section } from "@/components/ui/Section";
+import { CountUp } from "@/components/motion/CountUp";
 import { RevealGroup, RevealItem } from "@/components/motion/RevealGroup";
 import { Marquee } from "@/components/motion/Marquee";
 import { Tilt3D } from "@/components/motion/Tilt3D";
 import { getSocialPosts } from "@/content/social";
 import type { SocialPost } from "@/lib/schemas";
-import { editorialDate } from "@/lib/utils";
+import { editorialDate, leadingInt } from "@/lib/utils";
 
 /**
  * Static social wall — three post formats taken from the brand's own
@@ -18,26 +20,17 @@ import { editorialDate } from "@/lib/utils";
  * Desktop: a three-across editorial grid. Mobile: a horizontal snap-scroll
  * rail, which is how these are read on a phone anyway.
  */
-export async function SocialWall({ index = "05" }: { index?: string }) {
+export async function SocialWall() {
   const posts = await getSocialPosts();
   const signals = posts.map((post) => socialLabel(post));
   return (
     <Section labelledBy="social-heading">
-      <div className="shell grid-12 gap-y-8">
-        <div className="col-span-12 lg:col-span-3">
-          <SectionLabel index={index}>Signals</SectionLabel>
-          <SectionLabelInline index={index}>Signals</SectionLabelInline>
-        </div>
-
-        <div className="col-span-12 lg:col-span-9">
-          <h2 id="social-heading" className="type-display max-w-[18ch] text-h2">
-            What we have been saying out loud.
-          </h2>
-        </div>
-      </div>
+      <h2 id="social-heading" className="sr-only">
+        Recent posts from Graviti Hill
+      </h2>
 
       {/* The rail breaks the shell on mobile so cards can bleed to the edge. */}
-      <div className="mt-14 overflow-x-auto md:overflow-visible">
+      <div className="overflow-x-auto md:overflow-visible">
         <RevealGroup
           as="ul"
           className="perspective-scene shell flex snap-x snap-mandatory gap-px md:grid md:grid-cols-3"
@@ -70,14 +63,15 @@ function socialLabel(post: SocialPost): string {
 }
 
 function SocialCard({ post }: { post: SocialPost }) {
-  return (
-    <Tilt3D
-      as="a"
-      href={post.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="flex h-full min-h-88 flex-col justify-between border border-rule bg-canvas p-8 transition-colors duration-200 ease-brand hover:bg-canvas-alt"
-    >
+  // Only the article cover is a link (to the Insights index). The quote and
+  // the figure are statements, not destinations, so they render as plain
+  // panels with no hover state that would suggest otherwise.
+  const isLink = post.format === "cover";
+  const base =
+    "flex h-full min-h-88 flex-col justify-between border border-rule bg-canvas p-8";
+
+  const body = (
+    <>
       <p className="type-eyebrow text-ink-muted">
         {post.format === "quote" && "Quote"}
         {post.format === "stat" && "Figure"}
@@ -97,7 +91,7 @@ function SocialCard({ post }: { post: SocialPost }) {
         {post.format === "stat" && (
           <>
             <p className="type-display text-hero leading-none text-green">
-              {post.value}
+              <StatValue value={post.value} />
             </p>
             <p className="measure-tight mt-5 text-body-lg">{post.label}</p>
             <p className="type-eyebrow mt-4 text-ink-muted">{post.source}</p>
@@ -111,8 +105,39 @@ function SocialCard({ post }: { post: SocialPost }) {
 
       <p className="type-eyebrow flex items-center justify-between text-ink-muted">
         <time dateTime={post.postedAt}>{editorialDate(post.postedAt)}</time>
-        <span>LinkedIn ↗</span>
+        {isLink && <span>Insights →</span>}
       </p>
-    </Tilt3D>
+    </>
+  );
+
+  if (isLink) {
+    return (
+      // Link sits inside the tilt wrapper: Tilt3D is a client component, and a
+      // server component can't pass it a component (Link) as its `as` prop.
+      <Tilt3D className="h-full">
+        <Link
+          href="/insights"
+          className={`${base} transition-colors duration-200 ease-brand hover:bg-canvas-alt`}
+        >
+          {body}
+        </Link>
+      </Tilt3D>
+    );
+  }
+
+  return <div className={base}>{body}</div>;
+}
+
+/** Counts the leading number up on view (`"76+"` → 0…76, then `+`). Values
+ *  that don't open with a digit render as stored. */
+function StatValue({ value }: { value: string }) {
+  const n = leadingInt(value);
+  if (n === null) return <>{value}</>;
+  const suffix = value.trim().slice(String(n).length);
+  return (
+    <>
+      <CountUp value={n} duration={1.6} />
+      {suffix}
+    </>
   );
 }

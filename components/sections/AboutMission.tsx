@@ -32,12 +32,12 @@ export function AboutMission() {
         </div>
 
         {/* The statement, drawn: two cliffs and the route across the gap.
-            The sentence stays as the route's h1 for readers and search; the
+            The sentence stays as a heading for readers and search (the page's h1 is the PageHero above); the
             figure says it to everyone else. */}
         <div className="col-span-12 lg:col-span-7">
-          <h1 id="about-mission" className="sr-only">
+          <h2 id="about-mission" className="sr-only">
             Build businesses beyond limits.
-          </h1>
+          </h2>
           <div data-load>
             <GapCrossing />
           </div>
@@ -49,15 +49,8 @@ export function AboutMission() {
               share a subject; repeating the sentence would spend the payoff
               early and read as a page that forgot what it had said. */}
           <p data-load className="measure-tight mt-6 text-ink-muted">
-            We challenge inherited assumptions and redesign what no longer serves the business’s future. Translating growth ambitions into the strategy, operating models and commercial capabilities needed to compete and scale.
+            An ambition can be clear to the people who set it and still feel distant to the people expected to carry it out. Employees may know where the business is headed and still wonder what that means for their work. Customers may hear about a new direction and see little of it in the way they are served. Our Gravitational Mix reflects the belief that strategy, culture and brand are part of the same story. A business’s ambition takes on meaning when its people can see their part in it and its customers can feel the difference it makes.
           </p>
-
-          <p data-load className="measure-tight mt-5 text-ink-muted">
-           Through clear accountability, management routines and a culture of learning and execution, we make these changes part of our everyday work. This embeds the discipline to adapt faster, perform consistently and sustain growth.
-
-          </p>
-
-         
         </div>
       </Entrance>
     </Studio>

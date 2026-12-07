@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/sections/PageHero";
 import { AboutMission } from "@/components/sections/AboutMission";
 import { AboutBigPicture } from "@/components/sections/AboutBigPicture";
 import { AboutDna } from "@/components/sections/AboutDna";
@@ -34,6 +35,17 @@ export default async function AboutPage() {
           ...team.map(personJsonLd),
           breadcrumbJsonLd([{ name: "About", path: "/about" }]),
         ]}
+      />
+
+      <PageHero
+        eyebrow="About us"
+        title={
+          <>
+            Re-definers of Brand and{" "}
+            <span className="accent-word">Business Performance.</span>
+          </>
+        }
+        lede="Behind every growth ambition are people working towards something they believe in. There are founders carrying an idea others may struggle to see, employees who want their work to matter and customers who put their trust in a promise. Graviti Hill grew out of respect for what each of them has at stake. It’s why we brought management consulting and advertising together in a single firm."
       />
 
       <AboutMission />

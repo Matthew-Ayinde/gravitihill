@@ -14,7 +14,7 @@ export const SEED_SOCIAL_POSTS = [
   {
     format: "stat" as const,
     id: "stat-cumulative-years",
-    value: "55+",
+    value: "76+",
     label: "Years of cumulative leadership experience across the partnership",
     source: "Graviti Hill leadership",
     href: COMPANY_PAGE,

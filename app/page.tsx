@@ -317,7 +317,7 @@ export default async function Home() {
       </Section>
 
       {/* ══ 8. Social wall ════════════════════════════════════════════════ */}
-      <SocialWall index="07" />
+      <SocialWall />
 
       {/* ══ 9. Contact ════════════════════════════════════════════════════ */}
       <CtaPanel eyebrow="Start" heading="Start a conversation." />

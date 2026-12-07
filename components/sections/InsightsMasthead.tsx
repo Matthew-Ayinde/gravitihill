@@ -43,8 +43,8 @@ export function InsightsMasthead({ count }: { count: number }) {
           id="insights-heading"
           className="text-masthead text-ink-display"
           lines={[
-            [{ text: "Written to be" }],
-            [{ text: "argued with.", className: "text-green" }],
+            [{ text: "Positions," }],
+            [{ text: "not commentary.", className: "text-green" }],
           ]}
         />
       </div>
