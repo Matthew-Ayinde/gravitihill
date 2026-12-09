@@ -111,7 +111,7 @@ export function SectorsPanel({
       className="bg-abyss text-white"
     >
       <h2 id="sectors-panel-heading" className="sr-only">
-        Sectors we serve
+        Different Categories. One integrated view on growth.
       </h2>
       <PinnedPanel items={items} index={index} />
       <StackedPanels items={items} index={index} />
@@ -296,7 +296,7 @@ function PinnedPanel({
             {/* Left: heading and index. */}
             <div className="col-span-5">
               <p aria-hidden="true" className="type-display text-h2 text-white">
-                Sectors we <span className="accent-word-dark">serve.</span>
+                Different Categories. One integrated view on <span className="accent-word-dark">growth.</span>
               </p>
 
               <ul className="mt-16 max-w-md border-b border-rule-dark">
@@ -419,7 +419,7 @@ function StackedPanels({
           <span>Sectors</span>
         </p>
         <p aria-hidden="true" className="type-display mb-16 mt-10 text-h2 text-white">
-          Sectors we <span className="accent-word-dark">serve.</span>
+          Different Categories. One integrated view on <span className="accent-word-dark">growth.</span>
         </p>
 
         <ul className="space-y-20">
