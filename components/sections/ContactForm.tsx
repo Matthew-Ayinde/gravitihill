@@ -222,7 +222,7 @@ export function ContactForm({
       <div className="mt-7">
         <Field
           id={`${formId}-message`}
-          label="What are you trying to solve?"
+          label="What problem are you trying to solve?"
           multiline
           value={values.message}
           error={errors.message}
