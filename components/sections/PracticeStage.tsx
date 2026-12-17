@@ -170,14 +170,6 @@ function DesktopStage({ items }: { items: PracticeStageItem[] }) {
 
                   <div className="flex items-baseline gap-5">
                     <span
-                      className={cn(
-                        "type-eyebrow transition-colors duration-300 ease-brand",
-                        isActive ? "text-green" : "text-ink-muted",
-                      )}
-                    >
-                      {indexNumber(i)}
-                    </span>
-                    <span
                       className="type-display block text-h2 transition-[font-variation-settings,font-weight,color,opacity] duration-500 ease-brand"
                       style={
                         isActive
@@ -223,10 +215,6 @@ function DesktopStage({ items }: { items: PracticeStageItem[] }) {
                       </ul>
                     </div>
                   </div>
-
-                  <p className="type-eyebrow text-ink-muted">
-                    {item.offerings.length} services
-                  </p>
                 </div>
               </li>
             );
@@ -325,15 +313,10 @@ function MobileStack({ items }: { items: PracticeStageItem[] }) {
   return (
     <div className="motion-safe:lg:hidden">
       <RevealGroup as="ul" className="border-t border-rule">
-        {items.map((item, i) => (
+        {items.map((item) => (
           <RevealItem as="li" key={item.slug}>
             <div data-practice={item.slug} className="scroll-mt-28 border-b border-rule py-10">
-              <div className="flex items-baseline gap-5">
-                <span className="type-eyebrow text-ink-muted">
-                  {indexNumber(i)}
-                </span>
-                <h3 className="type-display text-h2">{item.name}</h3>
-              </div>
+              <h3 className="type-display text-h2">{item.name}</h3>
 
               {item.cover ? (
                 <div className="relative mt-6 aspect-3/2 w-full overflow-hidden bg-canvas-alt">
@@ -369,10 +352,6 @@ function MobileStack({ items }: { items: PracticeStageItem[] }) {
                   </li>
                 ))}
               </ul>
-
-              <p className="type-eyebrow mt-6 text-ink-muted">
-                {item.offerings.length} services
-              </p>
             </div>
           </RevealItem>
         ))}

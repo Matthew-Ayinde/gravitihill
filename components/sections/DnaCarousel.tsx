@@ -305,16 +305,7 @@ export function DnaCarousel({
               inert={!current}
               className={cn("col-start-1 row-start-1", !current && "invisible")}
             >
-              <div className="flex items-start justify-between gap-8">
-                <span className="line-mask">
-                  <span
-                    data-dna-line
-                    data-motion
-                    className="type-display block text-numeral leading-none tabular-nums text-green"
-                  >
-                    {indexNumber(i)}
-                  </span>
-                </span>
+              <div className="flex items-start justify-end">
                 <span data-dna-fade data-motion className="mt-2 shrink-0">
                   {item.icon}
                 </span>

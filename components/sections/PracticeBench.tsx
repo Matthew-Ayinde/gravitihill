@@ -7,7 +7,6 @@ import { Icon } from "@/components/icons";
 import { Section, SectionLabel, SectionLabelInline } from "@/components/ui/Section";
 import { getPractices } from "@/content/services";
 import type { Practice } from "@/lib/schemas";
-import { indexNumber } from "@/lib/utils";
 
 /**
  * Home §02: the four practices as one bench.
@@ -26,7 +25,7 @@ import { indexNumber } from "@/lib/utils";
  * finished children and only writes CSS variables.
  *
  * "One bench" is backed by the data: a service offered by more than one
- * practice (Due Diligence, today) is marked with the other practice's index,
+ * practice (Due Diligence, today) is marked with the other practice's name,
  * and the headline count is of distinct services, not a sum.
  */
 export async function PracticeBench({ index = "02" }: { index?: string }) {
@@ -47,8 +46,8 @@ export async function PracticeBench({ index = "02" }: { index?: string }) {
     <Section labelledBy="practices-heading" className="overflow-x-clip">
       <div className="shell grid-12 gap-y-10">
         <div className="col-span-12 lg:col-span-3">
-          <SectionLabel index={index}>Practice</SectionLabel>
-          <SectionLabelInline index={index}>Practice</SectionLabelInline>
+          <SectionLabel index={index}>Services</SectionLabel>
+          <SectionLabelInline index={index}>Services</SectionLabelInline>
         </div>
 
         <div className="col-span-12 grid gap-y-8 lg:col-span-9 lg:grid-cols-9 lg:items-end lg:gap-x-8">
@@ -80,8 +79,7 @@ export async function PracticeBench({ index = "02" }: { index?: string }) {
             >
               <div className="bench-inner">
                 <div data-bench-head data-motion>
-                  <span className="type-eyebrow text-green">{indexNumber(p)}</span>
-                  <h3 className="mt-3">
+                  <h3>
                     <Link href={`/services#${practice.slug}`} className="bench-link">
                       <span className="bench-name type-display">{practice.name}</span>
                     </Link>
@@ -105,7 +103,6 @@ export async function PracticeBench({ index = "02" }: { index?: string }) {
               <details name="practice-bench" open={p === 0} className="border-b border-rule">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-7 [&::-webkit-details-marker]:hidden">
                   <h3 className="flex items-baseline gap-4">
-                    <span className="type-eyebrow text-green">{indexNumber(p)}</span>
                     <span className="bench-stack-name type-display text-h2">{practice.name}</span>
                   </h3>
                   <span className="flex shrink-0 items-center gap-4">
@@ -171,10 +168,7 @@ function ServiceList({
               {offering.name}
               {shared.length > 0 ? (
                 <span className="type-eyebrow ml-2 whitespace-nowrap text-ink-muted">
-                  <span aria-hidden="true">Also {shared.map(indexNumber).join(", ")}</span>
-                  <span className="sr-only">
-                    , also offered in {shared.map((owner) => names[owner]).join(" and ")}
-                  </span>
+                  Also in {shared.map((owner) => names[owner]).join(" and ")}
                 </span>
               ) : null}
             </span>

@@ -4,9 +4,10 @@ import { HeadlineReveal } from "@/components/motion/HeadlineReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { LeaderRow } from "@/components/sections/LeaderRow";
 import { initials } from "@/components/ui/PersonCard";
+import { CountUp } from "@/components/motion/CountUp";
 import { CUMULATIVE_YEARS } from "@/content/team";
 import type { Person } from "@/lib/schemas";
-import { cn, indexNumber } from "@/lib/utils";
+import { cn, indexNumber, leadingInt } from "@/lib/utils";
 
 /**
  * /about §04 — leadership.
@@ -77,7 +78,7 @@ export function LeadershipIndex({ team }: { team: Person[] }) {
                   Years, cumulative
                 </dt>
                 <dd className="type-display text-h2 leading-none text-green">
-                  {CUMULATIVE_YEARS}
+                  <YearsValue value={CUMULATIVE_YEARS} />
                 </dd>
               </div>
              
@@ -317,5 +318,18 @@ function RowDetails({
         </a>
       )}
     </div>
+  );
+}
+
+/** Counts the leading number up on view ("76+" → 0…76, then "+"). A value
+ *  that doesn't open with a digit renders as stored. */
+function YearsValue({ value }: { value: string }) {
+  const n = leadingInt(value);
+  if (n === null) return <>{value}</>;
+  return (
+    <>
+      <CountUp value={n} duration={1.6} />
+      {value.trim().slice(String(n).length)}
+    </>
   );
 }

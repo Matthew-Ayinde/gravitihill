@@ -87,8 +87,6 @@ export type SectorPanelItem = {
   visual: ReactNode;
   /** Pre-rendered on the server: one node per strategic-approach point. */
   points: ReactNode[];
-  /** Pre-rendered on the server: the sector's duotone icon. */
-  icon: ReactNode;
 };
 
 const PANEL_HEIGHT = "h-[340vh]";
@@ -284,12 +282,12 @@ function PinnedPanel({
         {/* ── Foreground: the DNA structure, static, never morphs ───────
             Same anatomy as /about's Corporate DNA: a heading over a ruled,
             numbered index on the left; on the right, one sector at a time —
-            numeral and icon, name, a hairline, then the copy. */}
+            name, a hairline, then the copy. */}
         <div className="relative z-10 flex h-full flex-col">
           <p className="type-eyebrow shell flex items-center gap-4 pt-10 text-white/45">
             <span className="accent-word-dark">{index}</span>
             <span aria-hidden="true" className="h-px w-6 bg-rule-dark" />
-            <span>Sectors</span>
+            <span>Perspectives</span>
           </p>
 
           <div className="shell grid-12 flex-1 items-center">
@@ -331,16 +329,7 @@ function PinnedPanel({
             {/* Right: the active sector. */}
             <div className="col-span-6 col-start-7">
               <div ref={copyRef} key={sector.slug}>
-                <div className="flex items-start justify-between gap-8">
-                  <MaskedLine>
-                    <span className="type-display block text-hero leading-none tabular-nums text-white">
-                      {indexNumber(active)}
-                    </span>
-                  </MaskedLine>
-                  <span className="mt-2 shrink-0">{sector.icon}</span>
-                </div>
-
-                <h3 className="type-display mt-6 text-h1 text-white">
+                <h3 className="type-display text-h1 text-white">
                   <MaskedLine>{sector.name}</MaskedLine>
                 </h3>
 
@@ -416,24 +405,17 @@ function StackedPanels({
         <p className="type-eyebrow flex items-center gap-4 text-white/45">
           <span className="accent-word-dark">{index}</span>
           <span aria-hidden="true" className="h-px w-6 bg-rule-dark" />
-          <span>Sectors</span>
+          <span>Perspectives</span>
         </p>
         <p aria-hidden="true" className="type-display mb-16 mt-10 text-h2 text-white">
           Different Categories. One integrated view on <span className="accent-word-dark">growth.</span>
         </p>
 
         <ul className="space-y-20">
-          {items.map((sector, i) => (
+          {items.map((sector) => (
             <li key={sector.slug}>
               <Link href={sector.href} className="block">
-                <div className="flex items-start justify-between gap-6">
-                  <span className="type-display block text-hero leading-none tabular-nums text-white">
-                    {indexNumber(i)}
-                  </span>
-                  <span className="mt-2 shrink-0">{sector.icon}</span>
-                </div>
-
-                <h3 className="type-display mt-6 text-h1 text-white">{sector.name}</h3>
+                <h3 className="type-display text-h1 text-white">{sector.name}</h3>
 
                 <div className="relative mt-8 aspect-4/5 w-full overflow-hidden">
                   {sector.visual}

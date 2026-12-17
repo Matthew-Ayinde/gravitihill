@@ -24,7 +24,7 @@ export function AboutDna({ pillars }: { pillars: Pillar[] }) {
           <p className="type-eyebrow flex items-center gap-4 text-ink-muted">
             <span className="text-green">03</span>
             <span aria-hidden="true" className="h-px w-6 bg-rule" />
-            <span className="whitespace-nowrap">Corporate DNA</span>
+            <span className="whitespace-nowrap">Strategic DNA</span>
           </p>
         </Reveal>
 

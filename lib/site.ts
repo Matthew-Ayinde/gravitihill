@@ -57,7 +57,7 @@ export const NAV: NavItem[] = [
   {
     label: "Services",
     href: "/services",
-    panelLabel: "Practices",
+    panelLabel: false,
     children: [
       {
         label: "Brand Development",
@@ -80,7 +80,7 @@ export const NAV: NavItem[] = [
   {
     label: "Perspectives",
     href: "/sectors",
-    panelLabel: "Sectors",
+    panelLabel: false,
     children: [
       {
         label: "B2C",
@@ -110,7 +110,7 @@ export const NAV: NavItem[] = [
   {
     label: "About Us",
     href: "/about",
-    panelLabel: "The firm",
+    panelLabel: false,
     children: [
       {
         label: "Our Mission",

@@ -1,7 +1,5 @@
 import Link from "next/link";
 import { Lockup } from "@/components/ui/Lockup";
-import { HeadlineReveal } from "@/components/motion/HeadlineReveal";
-import { Magnetic } from "@/components/motion/Magnetic";
 import { Marquee } from "@/components/motion/Marquee";
 import { GrainOverlay } from "@/components/motion/GrainOverlay";
 import { AnimatedGrid } from "@/components/motion/AnimatedGrid";
@@ -39,31 +37,7 @@ export async function SiteFooter() {
       <AnimatedGrid className="-z-10" />
       <GrainOverlay className="-z-10" />
 
-      <div className="shell pt-20">
-        {/* The closing statement, set at the same command as the hero it
-            answers — the one place on the page allowed to be this large
-            after the fold, because it's the last thing said. */}
-        <HeadlineReveal
-          as="p"
-          className="type-display max-w-4xl text-h1"
-          lines={["Re-definers of", "Brand and Business", "Performance."]}
-        />
-
-        <div className="mt-14 flex flex-wrap items-center justify-end gap-8 border-rule-dark pt-10">
-        
-          <Magnetic strength={0.3}>
-            <Link
-              href="/contact"
-              className="type-subhead flex items-center gap-3 text-body-lg text-white"
-            >
-              Start a conversation
-              <span aria-hidden="true">→</span>
-            </Link>
-          </Magnetic>
-        </div>
-      </div>
-
-      <div className="shell py-20">
+      <div className="shell py-12 lg:py-14">
         <div className="grid-12 gap-y-14">
           <div className="col-span-12 lg:col-span-4">
             <Lockup variant="white" width={200} />

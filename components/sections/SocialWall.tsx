@@ -74,8 +74,8 @@ function SocialCard({ post }: { post: SocialPost }) {
     <>
       <p className="type-eyebrow text-ink-muted">
         {post.format === "quote" && "Quote"}
-        {post.format === "stat" && "Figure"}
-        {post.format === "cover" && post.kicker}
+        {post.format === "stat" && "Clients"}
+        {post.format === "cover" && "Insights"}
       </p>
 
       <div className="py-10">

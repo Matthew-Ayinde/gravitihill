@@ -1361,17 +1361,6 @@
   );
 }
 
-/* A drawn rule under the quote's last words. --u is scrubbed 0→1 by
-   PrecisMotion; its default of 1 is the finished state for no-JS and
-   reduced motion. A solid colour on a background layer, not gradient type.
-   --accent is legitimate: the rule is non-text. */
-.precis-underline {
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-repeat: no-repeat;
-  background-position: 0 94%;
-  background-size: calc(var(--u, 1) * 100%) 0.09em;
-}
-
 .precis-step {
   display: inline-grid;
   place-items: center;

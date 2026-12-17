@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaPanel } from "@/components/sections/CtaPanel";
-import { Section, SectionLabel, SectionLabelInline } from "@/components/ui/Section";
+import { Section } from "@/components/ui/Section";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { HudCorners } from "@/components/motion/HudCorners";
 import { Reveal } from "@/components/motion/Reveal";
@@ -77,10 +77,7 @@ export default async function SectorPage({
       {(sector.position?.length || sector.thesis.length > 1) && (
         <Section>
           <div className="shell grid-12 gap-y-8">
-            <div className="col-span-12 lg:col-span-3">
-              <SectionLabel index="01">Our point of view</SectionLabel>
-              <SectionLabelInline index="01">Our point of view</SectionLabelInline>
-            </div>
+            <div aria-hidden="true" className="hidden lg:col-span-3 lg:block" />
             <div className="col-span-12 lg:col-span-8 lg:col-start-5">
               {sector.position?.length ? (
                 <div className="measure space-y-10">
@@ -108,10 +105,7 @@ export default async function SectorPage({
       {/* ── Strategic approach ──────────────────────────────────────────── */}
       <Section tone="alt" labelledBy="approach-heading">
         <div className="shell grid-12 gap-y-8">
-          <div className="col-span-12 lg:col-span-3">
-            <SectionLabel index="02">Approach</SectionLabel>
-            <SectionLabelInline index="02">Approach</SectionLabelInline>
-          </div>
+          <div aria-hidden="true" className="hidden lg:col-span-3 lg:block" />
 
           <div className="col-span-12 lg:col-span-9">
             <h2 id="approach-heading" className="type-display max-w-[16ch] text-h2">
@@ -148,10 +142,7 @@ export default async function SectorPage({
       {/* ── Differentiators ─────────────────────────────────────────────── */}
       <Section labelledBy="difference-heading">
         <div className="shell grid-12 gap-y-8">
-          <div className="col-span-12 lg:col-span-3">
-            <SectionLabel index="03">Difference</SectionLabel>
-            <SectionLabelInline index="03">Difference</SectionLabelInline>
-          </div>
+          <div aria-hidden="true" className="hidden lg:col-span-3 lg:block" />
 
           <div className="col-span-12 lg:col-span-9">
             <h2
@@ -199,10 +190,7 @@ export default async function SectorPage({
       {practices.length > 0 && !sector.hidePractices && (
         <Section tone="alt" labelledBy="practices-heading">
           <div className="shell grid-12 gap-y-8">
-            <div className="col-span-12 lg:col-span-3">
-              <SectionLabel index="04">Practices</SectionLabel>
-              <SectionLabelInline index="04">Practices</SectionLabelInline>
-            </div>
+            <div aria-hidden="true" className="hidden lg:col-span-3 lg:block" />
 
             <div className="col-span-12 lg:col-span-9">
               <h2
@@ -248,7 +236,7 @@ export default async function SectorPage({
       )}
 
       <CtaPanel
-        eyebrow="Engage"
+        eyebrow={null}
         heading={sector.ctaHeading ?? `Talk to us about ${sector.name}.`}
         lede={sector.ctaBody}
         routesLabel={sector.ctaLabel}

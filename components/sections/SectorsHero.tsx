@@ -52,9 +52,6 @@ export function SectorsHero({
             />
             Perspectives
           </p>
-          <p data-load className="type-eyebrow hidden text-ink-muted sm:block">
-            Lagos / West Africa
-          </p>
         </div>
 
         {/* Each line drifts on an outer wrapper and wipes in on an inner one,
@@ -87,17 +84,6 @@ export function SectorsHero({
               {lede}
             </p>
 
-            <div data-load className="col-span-12 lg:col-span-5 lg:row-start-1 lg:self-end">
-              <a
-                href="#approach"
-                className="type-eyebrow group inline-flex items-center gap-4 text-ink-muted transition-colors duration-200 ease-brand hover:text-green"
-              >
-                <span aria-hidden="true" className="relative block h-10 w-px overflow-hidden bg-rule">
-                  <span className="scroll-cue absolute inset-x-0 top-0 block h-1/2 bg-green" />
-                </span>
-                <span className="link-draw">How the work is run</span>
-              </a>
-            </div>
           </div>
         </div>
       </Entrance>

@@ -27,7 +27,7 @@ import { getSectors } from "@/content/sectors";
 import { getHomeHeroMedia } from "@/lib/home-hero";
 import { webSiteJsonLd } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
-import { cn, editorialDate, indexNumber } from "@/lib/utils";
+import { cn, editorialDate } from "@/lib/utils";
 
 export const metadata: Metadata = {
   // Absolute: home does not take the `%s | Graviti Hill` template.
@@ -66,8 +66,6 @@ export default async function Home() {
   const marqueeWords = [
     ...practices.map((p) => p.name),
     ...sectors.map((s) => s.name),
-    "Lagos",
-    "West Africa",
   ];
 
   return (
@@ -180,8 +178,8 @@ export default async function Home() {
       <Section labelledBy="dna-heading">
         <div className="shell grid-12 gap-y-10">
           <div className="col-span-12 lg:col-span-3">
-            <SectionLabel index="04">DNA</SectionLabel>
-            <SectionLabelInline index="04">DNA</SectionLabelInline>
+            <SectionLabel index="04">Strategic DNA</SectionLabel>
+            <SectionLabelInline index="04">Strategic DNA</SectionLabelInline>
           </div>
 
           <div className="col-span-12 lg:col-span-9">
@@ -193,19 +191,15 @@ export default async function Home() {
               as="ul"
               className="perspective-scene mt-14 grid gap-px border border-rule bg-rule sm:grid-cols-2"
             >
-              {dnaPillars.map((pillar, i) => (
+              {dnaPillars.map((pillar) => (
                 <RevealItem as="li" key={pillar.name} className="h-full">
                   {/* The tilt is the whole 3D statement here: no glare, no
                       gradient sheen — just the card leaning off the plane
                       toward the cursor, and settling back when it leaves. */}
                   <Tilt3D className="relative h-full bg-canvas p-8 lg:p-10">
-                    <span className="type-eyebrow absolute top-8 right-8 text-ink-muted lg:top-10 lg:right-10">
-                      {indexNumber(i)}
-                    </span>
-
                     {/* Icon sits on the name's baseline, not stacked above a
                         centred column. This is a matrix, not a feature grid. */}
-                    <h3 className="type-subhead flex items-baseline gap-3 pr-10 text-h3">
+                    <h3 className="type-subhead flex items-baseline gap-3 text-h3">
                       <Icon
                         name={pillar.icon}
                         className="h-5 w-5 shrink-0 translate-y-0.5 text-green"
@@ -228,18 +222,17 @@ export default async function Home() {
         <div className="shell grid-12 relative z-10 gap-y-10">
           <div className="col-span-12 lg:col-span-3">
             <SectionLabel index="05" tone="dark">
-              Platform
+              Platforms
             </SectionLabel>
             <SectionLabelInline index="05" tone="dark">
-              Platform
+              Platforms
             </SectionLabelInline>
           </div>
 
           <div className="col-span-12 lg:col-span-8 lg:col-start-5">
-            <p className="type-eyebrow text-accent">A Graviti Hill platform</p>
             <h2
               id="tnb-heading"
-              className="type-display mt-6 max-w-[14ch] text-h1 text-white"
+              className="type-display max-w-[14ch] text-h1 text-white"
             >
               The Executive Coaching.
             </h2>
@@ -320,7 +313,7 @@ export default async function Home() {
       <SocialWall />
 
       {/* ══ 9. Contact ════════════════════════════════════════════════════ */}
-      <CtaPanel eyebrow="Start" heading="Start a conversation." />
+      <CtaPanel eyebrow={null} heading="Start a conversation." />
     </>
   );
 }

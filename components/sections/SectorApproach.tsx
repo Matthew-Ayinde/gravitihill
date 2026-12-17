@@ -30,13 +30,6 @@ export function SectorApproach({ sectors }: { sectors: Sector[] }) {
     >
       <div className="shell">
         <div className="grid-12 gap-y-6">
-          <p className="type-eyebrow col-span-12 text-ink-muted lg:col-span-5 lg:pt-3">
-            <span className="text-green">01</span>
-            <span aria-hidden="true" className="mx-2">
-              —
-            </span>
-            Approach
-          </p>
           <h2
             id="approach-heading"
             className="type-display col-span-12 text-h1 lg:col-span-7 lg:col-start-6"

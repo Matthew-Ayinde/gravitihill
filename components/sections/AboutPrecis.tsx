@@ -33,9 +33,9 @@ const SLATS = 7;
  * figure is EditorialImage's typographic plate and nothing moves.
  *
  * ── Content-driven emphasis ──────────────────────────────────────────────
- * The headline breaks after "of" when the positioning line has one, and the
- * quote's underline sits on its last two words. Both come from the content
- * module, so an edit in the admin keeps the composition.
+ * The headline breaks after "of" when the positioning line has one. That
+ * comes from the content module, so an edit in the admin keeps the
+ * composition.
  *
  * Everything renders on the server; the client layer only finds elements by
  * data attribute.
@@ -43,7 +43,6 @@ const SLATS = 7;
 export function AboutPrecis({ about }: { about: About }) {
   const images = about.heroImages;
   const [lead, turn] = splitPositioning(about.positioning);
-  const [quoteHead, quoteTail] = splitTail(about.pullQuote, 2);
   const originHeading = about.origin[0]?.heading;
 
   return (
@@ -155,10 +154,7 @@ export function AboutPrecis({ about }: { about: About }) {
               ) : null}
               <blockquote data-precis-rise data-motion className="mt-6">
                 <p className="type-display max-w-[22ch] text-h2">
-                  {quoteHead}
-                  <span data-precis-underline className="precis-underline">
-                    {quoteTail}
-                  </span>
+                  {about.pullQuote}
                 </p>
               </blockquote>
             </div>
@@ -184,11 +180,4 @@ function splitPositioning(text: string): [string, string] {
   const at = clean.indexOf(" of ");
   if (at < 0) return ["", `${clean}.`];
   return [clean.slice(0, at + 3), `${clean.slice(at + 4)}.`];
-}
-
-/** Splits off the last `words` words, keeping the space with the head. */
-function splitTail(text: string, words: number): [string, string] {
-  const tokens = text.trim().split(/\s+/);
-  if (tokens.length <= words) return ["", tokens.join(" ")];
-  return [`${tokens.slice(0, -words).join(" ")} `, tokens.slice(-words).join(" ")];
 }

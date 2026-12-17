@@ -49,7 +49,10 @@ export function AboutMission() {
               share a subject; repeating the sentence would spend the payoff
               early and read as a page that forgot what it had said. */}
           <p data-load className="measure-tight mt-6 text-ink-muted">
-            An ambition can be clear to the people who set it and still feel distant to the people expected to carry it out. Employees may know where the business is headed and still wonder what that means for their work. Customers may hear about a new direction and see little of it in the way they are served. Our Gravitational Mix reflects the belief that strategy, culture and brand are part of the same story. A business’s ambition takes on meaning when its people can see their part in it and its customers can feel the difference it makes.
+            An ambition can be clear to the people who set it and still feel distant to the people expected to carry it out. Employees may know where the business is headed and still wonder what that means for their work. Customers may hear about a new direction and see little of it in the way they are served.
+          </p>
+          <p data-load className="measure-tight mt-6 text-ink-muted">
+            Our Gravitational Mix reflects the belief that strategy, culture and brand are part of the same story. A business’s ambition takes on meaning when its people can see their part in it and its customers can feel the difference it makes.
           </p>
         </div>
       </Entrance>

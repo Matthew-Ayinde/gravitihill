@@ -58,8 +58,8 @@ export default async function ServicesPage() {
       <Section>
         <div className="shell grid-12 gap-y-8">
           <div className="col-span-12 lg:col-span-3">
-            <SectionLabel index="01">Practices</SectionLabel>
-            <SectionLabelInline index="01">Practices</SectionLabelInline>
+            <SectionLabel index="01">Services</SectionLabel>
+            <SectionLabelInline index="01">Services</SectionLabelInline>
           </div>
 
           <div className="col-span-12 lg:col-span-9">
@@ -69,7 +69,7 @@ export default async function ServicesPage() {
       </Section>
 
       <CtaPanel
-        eyebrow="Engage"
+        eyebrow={null}
         heading="Tell us about your business challenge."
         intense
       />
