@@ -74,7 +74,7 @@ function SocialCard({ post }: { post: SocialPost }) {
     <>
       <p className="type-eyebrow text-ink-muted">
         {post.format === "quote" && "Quote"}
-        {post.format === "stat" && "Clients"}
+        {post.format === "stat" && "Figure"}
         {post.format === "cover" && "Insights"}
       </p>
 
@@ -104,7 +104,11 @@ function SocialCard({ post }: { post: SocialPost }) {
       </div>
 
       <p className="type-eyebrow flex items-center justify-between text-ink-muted">
-        <time dateTime={post.postedAt}>{editorialDate(post.postedAt)}</time>
+        {post.format === "cover" ? (
+          <span>Quote</span>
+        ) : (
+          <time dateTime={post.postedAt}>{editorialDate(post.postedAt)}</time>
+        )}
         {isLink && <span>Insights →</span>}
       </p>
     </>
