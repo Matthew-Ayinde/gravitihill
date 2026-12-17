@@ -21,7 +21,7 @@ import { getSiteSettings } from "@/lib/settings";
  */
 export async function SiteFooter() {
   const year = new Date().getFullYear();
-  const { address: ADDRESS, email: EMAIL, phones: PHONES, linkedin: LINKEDIN } =
+  const { address: ADDRESS, email: EMAIL, phones: PHONES } =
     await getSiteSettings();
 
   return (
@@ -112,18 +112,10 @@ export async function SiteFooter() {
       </div>
 
       <div className="">
-        <div className="shell flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="type-eyebrow text-white/45">
+        <div className="shell py-6">
+          <p className="type-eyebrow text-center text-white/45">
             © {year} {SITE.legalName}. Lagos, Nigeria.
           </p>
-          <a
-            href={LINKEDIN}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-draw type-eyebrow text-white/45"
-          >
-            LinkedIn
-          </a>
         </div>
       </div>
     </footer>
