@@ -20,7 +20,7 @@ import type { IconName } from "@/lib/schemas";
  * same tab skip it; closing the tab and opening the site in a new one plays
  * it again. The flag lives in sessionStorage (see `lib/splash-session`),
  * which has exactly that per-tab lifetime. A two-panel --ridge gate covers the viewport for a
- * fixed ~6s beat: the lockup and the positioning line settle in, the four
+ * fixed ~8s beat: the lockup and the positioning line settle in, the four
  * practices tick past as a loading manifest tracked by one accent progress
  * rule, then the panels part like doors onto the home page already painted
  * underneath.
@@ -44,7 +44,7 @@ import type { IconName } from "@/lib/schemas";
  *
  * ── Reduced motion ───────────────────────────────────────────────────────
  * Skipped outright, matching how `PageFade` treats the same signal. A forced
- * 6s block with the transforms stripped out is still a forced 6s block; the
+ * 8s block with the transforms stripped out is still a forced 8s block; the
  * honest answer for that setting is not to run it.
  *
  * ── Keyboard / assistive tech ────────────────────────────────────────────
@@ -79,13 +79,11 @@ const FALLBACK_MANIFEST: { icon: IconName; label: string }[] = [
   { icon: "market-expansion", label: "Market Expansion" },
 ];
 
-const HOLD_MS = 5000; // logo, headline, manifest, progress rule fill
+const HOLD_MS = 7000;
 const DOOR_DELAY_MS = 250; // content clears before the gate moves
 const DOOR_DURATION_MS = 650;
 const SETTLE_MS = 100;
-const TOTAL_MS = HOLD_MS + DOOR_DELAY_MS + DOOR_DURATION_MS + SETTLE_MS; // ~6s
-// Slow on purpose: this is a manifest settling into view, not a ticker.
-// It's fine if the hold ends before all four practices have had a turn.
+const TOTAL_MS = HOLD_MS + DOOR_DELAY_MS + DOOR_DURATION_MS + SETTLE_MS; // ~8s
 const TICK_MS = 1500;
 
 const LANDMARKS = ["header", "#main", "footer"] as const;
@@ -198,7 +196,7 @@ export function SplashScreen({
     }, DOOR_DURATION_MS + 60);
   };
 
-  const active = manifest[tick % manifest.length];
+  const active = manifest[Math.min(tick, manifest.length - 1)];
   const opening = phase === "exit";
   const showing = phase === "hold" || phase === "exit";
 

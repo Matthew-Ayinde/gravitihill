@@ -109,7 +109,6 @@ function SocialCard({ post }: { post: SocialPost }) {
         ) : (
           <time dateTime={post.postedAt}>{editorialDate(post.postedAt)}</time>
         )}
-        {isLink && <span>Insights →</span>}
       </p>
     </>
   );
